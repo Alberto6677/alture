@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titre de la page — Alture Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: {
+      fontFamily: { sans: ['Figtree', 'system-ui', '-apple-system', 'sans-serif'] },
+      colors: { accent: { DEFAULT: '#0071e3', dark: '#2997ff' } },
+    } }
+  }
+  if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark')
+</script>
+</head>
+
+<body class="bg-[#fbfbfd] pb-[env(safe-area-inset-bottom)] font-sans text-neutral-900 antialiased dark:bg-black dark:text-neutral-100">
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-[#fbfbfd]/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-black/70">
+  <div class="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 lg:px-6">
+
+    <button id="menuBtn" aria-label="Open menu" class="-ml-2 grid h-10 w-10 place-items-center rounded-xl transition active:scale-95 hover:bg-black/5 dark:hover:bg-white/10 lg:hidden">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+
+    <a href="index.html" class="flex items-center gap-2 font-semibold tracking-tight">
+      <img src="https://alture.onrender.com/assets/logo.png" class="grid h-7 w-7 place-items-center"/>
+      Docs
+    </a>
+
+    <div class="ml-auto flex items-center gap-1">
+      <a href="https://alture.onrender.com" class="hidden items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-neutral-500 transition active:scale-95 hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white sm:flex">
+        <i data-lucide="external-link" class="h-4 w-4"></i>Site
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="mx-auto flex max-w-[90rem] px-4 pt-[calc(3.5rem+env(safe-area-inset-top))] lg:px-6">
+  <div id="scrim" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"></div>
+  <aside id="sidebar" class="fixed bottom-0 left-0 top-14 z-40 w-72 -translate-x-full overflow-y-auto border-r border-black/10 bg-[#fbfbfd]/90 p-4 pt-[calc(1rem+env(safe-area-inset-top))] backdrop-blur-xl transition-transform duration-300 motion-reduce:transition-none dark:border-white/10 dark:bg-black/90 lg:sticky lg:top-14 lg:z-auto lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:shrink-0 lg:translate-x-0 lg:border-0 lg:bg-transparent lg:pt-10 lg:backdrop-blur-none lg:dark:bg-transparent">
+
+    <nav class="space-y-6 text-sm" aria-label="Documentation">
+
+      <div>
+        <div class="space-y-0.5">
+          <a href="index.html" aria-current="page" class="flex items-center gap-2.5 rounded-lg bg-accent/10 px-3 py-2 font-semibold text-accent transition active:scale-[.97] dark:bg-accent-dark/15 dark:text-accent-dark">
+            <i data-lucide="house" class="h-4 w-4"></i>Homepage
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Guides</p>
+        <div class="space-y-0.5">
+          <a href="concepts.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="lightbulb" class="h-4 w-4"></i>Concepts
+          </a>
+          <a href="reference.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="braces" class="h-4 w-4"></i>Référence
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">help</p>
+        <div class="space-y-0.5">
+          <a href="faq.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="circle-help" class="h-4 w-4"></i>FAQ
+          </a>
+        </div>
+      </div>
+
+    </nav>
+  </aside>
+  <main class="min-w-0 flex-1 py-10 lg:px-12">
+    <article class="prose prose-neutral mx-auto max-w-3xl dark:prose-invert prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-h1:text-4xl prose-h1:font-bold prose-h1:tracking-tighter prose-a:text-accent dark:prose-a:text-accent-dark prose-code:rounded-md prose-code:bg-black/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10">
+      <h1 class="!mt-2">Homepage</h1>
+      <p class="text-xl text-neutral-500 dark:text-neutral-400">Welcome to the Alture Docs, select a page to get started.</p>
+
+    </article>
+  </main>
+</div>
+
+<script>
+  const sb = document.getElementById('sidebar'), sc = document.getElementById('scrim')
+  const toggle = open => { sb.classList.toggle('-translate-x-full', !open); sc.classList.toggle('hidden', !open) }
+  document.getElementById('menuBtn').onclick = () => toggle(sb.classList.contains('-translate-x-full'))
+  sc.onclick = () => toggle(false)
+  document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+    navigator.clipboard?.writeText(b.closest('div').parentElement.querySelector('code').innerText)
+    const s = b.querySelector('span'); s.textContent = 'Copied'; setTimeout(() => s.textContent = 'Copy', 1500)
+  })
+  lucide.createIcons()
+</script>
+</body>
+</html>

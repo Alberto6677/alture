@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titre de la page — Alture Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: {
+      fontFamily: { sans: ['Figtree', 'system-ui', '-apple-system', 'sans-serif'] },
+      colors: { accent: { DEFAULT: '#0071e3', dark: '#2997ff' } },
+    } }
+  }
+  if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark')
+</script>
+</head>
+
+<body class="bg-[#fbfbfd] pb-[env(safe-area-inset-bottom)] font-sans text-neutral-900 antialiased dark:bg-black dark:text-neutral-100">
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-[#fbfbfd]/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-black/70">
+  <div class="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 lg:px-6">
+
+    <button id="menuBtn" aria-label="Open menu" class="-ml-2 grid h-10 w-10 place-items-center rounded-xl transition active:scale-95 hover:bg-black/5 dark:hover:bg-white/10 lg:hidden">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+
+    <a href="index.html" class="flex items-center gap-2 font-semibold tracking-tight">
+      <img src="https://alture.onrender.com/assets/logo.png" class="grid h-7 w-7 place-items-center"/>
+      Docs
+    </a>
+
+    <div class="ml-auto flex items-center gap-1">
+      <a href="https://alture.onrender.com" class="hidden items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-neutral-500 transition active:scale-95 hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white sm:flex">
+        <i data-lucide="external-link" class="h-4 w-4"></i>Site
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="mx-auto flex max-w-[90rem] px-4 pt-[calc(3.5rem+env(safe-area-inset-top))] lg:px-6">
+  <div id="scrim" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"></div>
+  <aside id="sidebar" class="fixed bottom-0 left-0 top-14 z-40 w-72 -translate-x-full overflow-y-auto border-r border-black/10 bg-[#fbfbfd]/90 p-4 pt-[calc(1rem+env(safe-area-inset-top))] backdrop-blur-xl transition-transform duration-300 motion-reduce:transition-none dark:border-white/10 dark:bg-black/90 lg:sticky lg:top-14 lg:z-auto lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:shrink-0 lg:translate-x-0 lg:border-0 lg:bg-transparent lg:pt-10 lg:backdrop-blur-none lg:dark:bg-transparent">
+
+    <nav class="space-y-6 text-sm" aria-label="Documentation">
+
+      <div>
+        <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Démarrage</p>
+        <div class="space-y-0.5">
+          <a href="index.html" aria-current="page" class="flex items-center gap-2.5 rounded-lg bg-accent/10 px-3 py-2 font-semibold text-accent transition active:scale-[.97] dark:bg-accent-dark/15 dark:text-accent-dark">
+            <i data-lucide="book-open" class="h-4 w-4"></i>Introduction
+          </a>
+          <a href="installation.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="download" class="h-4 w-4"></i>Installation
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Guides</p>
+        <div class="space-y-0.5">
+          <a href="concepts.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="lightbulb" class="h-4 w-4"></i>Concepts
+          </a>
+          <a href="reference.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="braces" class="h-4 w-4"></i>Référence
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Aide</p>
+        <div class="space-y-0.5">
+          <a href="faq.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-neutral-500 transition active:scale-[.97] hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="circle-help" class="h-4 w-4"></i>FAQ
+          </a>
+        </div>
+      </div>
+
+    </nav>
+  </aside>
+  <main class="min-w-0 flex-1 py-10 lg:px-12">
+    <article class="prose prose-neutral mx-auto max-w-3xl dark:prose-invert prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-h1:text-4xl prose-h1:font-bold prose-h1:tracking-tighter prose-a:text-accent dark:prose-a:text-accent-dark prose-code:rounded-md prose-code:bg-black/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10">
+
+      <p class="!mb-0 text-sm font-semibold text-accent dark:text-accent-dark">Section</p>
+      <h1 class="!mt-2">Titre de la page</h1>
+      <p class="text-xl text-neutral-500 dark:text-neutral-400">Une phrase d’introduction pour la page.</p>
+
+      <h2 id="premiere-section">Première section</h2>
+      <p>Votre contenu ici.</p>
+
+      <h2 id="seconde-section">Seconde section</h2>
+      <p>Votre contenu ici.</p>
+
+      <h2 id="encadres">Encadrés</h2>
+      <div class="not-prose flex gap-3 rounded-2xl border border-accent/25 bg-accent/10 p-4">
+        <i data-lucide="info" class="mt-0.5 h-5 w-5 shrink-0 text-accent dark:text-accent-dark"></i>
+        <div>
+          <p class="font-semibold">Titre de l’encadré</p>
+          <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">Texte de l’encadré.</p>
+        </div>
+      </div>
+      <div class="not-prose mt-3 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
+        <i data-lucide="triangle-alert" class="mt-0.5 h-5 w-5 shrink-0 text-amber-500"></i>
+        <div>
+          <p class="font-semibold">Attention</p>
+          <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">Texte de l’encadré.</p>
+        </div>
+      </div>
+
+      <h2 id="code">Bloc de code</h2>
+      <div class="not-prose overflow-hidden rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-neutral-900">
+        <div class="flex items-center justify-between border-b border-black/10 px-4 py-2 text-xs text-neutral-500 dark:border-white/10 dark:text-neutral-400">
+          <span>Run</span>
+          <button class="copy flex items-center gap-1.5 rounded-lg px-2 py-1 transition active:scale-95 hover:bg-black/5 hover:text-neutral-900 dark:hover:bg-white/10 dark:hover:text-white">
+            <i data-lucide="copy" class="h-3.5 w-3.5"></i><span>Copy</span>
+          </button>
+        </div>
+        <pre class="overflow-x-auto p-4 font-mono text-sm leading-relaxed"><code>// Votre code ici</code></pre>
+      </div>
+
+      <h2 id="etapes">Étapes</h2>
+      <ol class="not-prose space-y-4">
+        <li class="flex gap-4">
+          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-white">1</span>
+          <div><p class="font-semibold">Titre de l’étape</p><p class="mt-1 text-neutral-600 dark:text-neutral-300">Description de l’étape.</p></div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-white">2</span>
+          <div><p class="font-semibold">Titre de l’étape</p><p class="mt-1 text-neutral-600 dark:text-neutral-300">Description de l’étape.</p></div>
+        </li>
+      </ol>
+
+      <h2 id="cartes">Cartes</h2>
+      <div class="not-prose grid gap-3 sm:grid-cols-2">
+        <a href="#" class="rounded-2xl border border-black/10 bg-white p-5 transition active:scale-[.98] hover:border-accent/50 dark:border-white/10 dark:bg-neutral-900">
+          <i data-lucide="box" class="h-6 w-6 text-accent dark:text-accent-dark"></i>
+          <p class="mt-3 font-semibold">Titre de la carte</p>
+          <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Description courte.</p>
+        </a>
+        <a href="#" class="rounded-2xl border border-black/10 bg-white p-5 transition active:scale-[.98] hover:border-accent/50 dark:border-white/10 dark:bg-neutral-900">
+          <i data-lucide="box" class="h-6 w-6 text-accent dark:text-accent-dark"></i>
+          <p class="mt-3 font-semibold">Titre de la carte</p>
+          <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Description courte.</p>
+        </a>
+      </div>
+
+      <h2 id="tableau">Tableau</h2>
+      <div class="not-prose overflow-x-auto rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-neutral-900">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-black/10 text-neutral-500 dark:border-white/10 dark:text-neutral-400">
+            <tr><th class="px-4 py-3 font-medium">Nom</th><th class="px-4 py-3 font-medium">Type</th><th class="px-4 py-3 font-medium">Description</th></tr>
+          </thead>
+          <tbody class="divide-y divide-black/10 dark:divide-white/10">
+            <tr><td class="px-4 py-3 font-mono">nom</td><td class="px-4 py-3 text-neutral-500 dark:text-neutral-400">type</td><td class="px-4 py-3">Description.</td></tr>
+            <tr><td class="px-4 py-3 font-mono">nom</td><td class="px-4 py-3 text-neutral-500 dark:text-neutral-400">type</td><td class="px-4 py-3">Description.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </article>
+    <nav class="mx-auto mt-16 grid max-w-3xl gap-3 sm:grid-cols-2" aria-label="Pages voisines">
+      <a href="#" class="flex items-center gap-3 rounded-2xl border border-black/10 bg-white p-4 transition active:scale-[.98] hover:border-accent/50 dark:border-white/10 dark:bg-neutral-900">
+        <i data-lucide="arrow-left" class="h-5 w-5 text-neutral-500 dark:text-neutral-400"></i>
+        <span><span class="block text-xs text-neutral-500 dark:text-neutral-400">Back</span><span class="font-semibold">Titre</span></span>
+      </a>
+      <a href="installation.html" class="flex flex-row-reverse items-center gap-3 rounded-2xl border border-black/10 bg-white p-4 text-right transition active:scale-[.98] hover:border-accent/50 dark:border-white/10 dark:bg-neutral-900 sm:col-start-2">
+        <i data-lucide="arrow-right" class="h-5 w-5 text-neutral-500 dark:text-neutral-400"></i>
+        <span><span class="block text-xs text-neutral-500 dark:text-neutral-400">Next</span><span class="font-semibold">Titre</span></span>
+      </a>
+    </nav>
+
+    <footer class="mx-auto mt-16 max-w-3xl border-t border-black/10 pt-6 text-sm text-neutral-500 dark:border-white/10 dark:text-neutral-400">
+      © Alture
+    </footer>
+  </main>
+
+  <aside class="hidden w-56 shrink-0 xl:block">
+    <div class="sticky top-24 pt-10">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">On this page</p>
+      <nav class="flex flex-col text-sm">
+        <a href="#premiere-section" class="border-l border-black/10 py-1 pl-4 text-neutral-500 hover:border-accent hover:text-accent dark:border-white/10 dark:text-neutral-400 dark:hover:border-accent-dark dark:hover:text-accent-dark">First section</a>
+        <a href="#seconde-section" class="border-l border-black/10 py-1 pl-4 text-neutral-500 hover:border-accent hover:text-accent dark:border-white/10 dark:text-neutral-400 dark:hover:border-accent-dark dark:hover:text-accent-dark">Second section</a>
+        <a href="#encadres" class="border-l border-black/10 py-1 pl-4 text-neutral-500 hover:border-accent hover:text-accent dark:border-white/10 dark:text-neutral-400 dark:hover:border-accent-dark dark:hover:text-accent-dark">Encadrés</a>
+        <a href="#code" class="border-l border-black/10 py-1 pl-4 text-neutral-500 hover:border-accent hover:text-accent dark:border-white/10 dark:text-neutral-400 dark:hover:border-accent-dark dark:hover:text-accent-dark">Bloc de code</a>
+      </nav>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const sb = document.getElementById('sidebar'), sc = document.getElementById('scrim')
+  const toggle = open => { sb.classList.toggle('-translate-x-full', !open); sc.classList.toggle('hidden', !open) }
+  document.getElementById('menuBtn').onclick = () => toggle(sb.classList.contains('-translate-x-full'))
+  sc.onclick = () => toggle(false)
+  document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+    navigator.clipboard?.writeText(b.closest('div').parentElement.querySelector('code').innerText)
+    const s = b.querySelector('span'); s.textContent = 'Copied'; setTimeout(() => s.textContent = 'Copy', 1500)
+  })
+  lucide.createIcons()
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+    <title>Alture</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide"></script>
+    <link rel="icon" href="https://alture.onrender.com/assets/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900" rel="stylesheet">
+
+    <style>
+        .font {
+            font-family: 'Figtree', sans-serif;
+        }
+    </style>
+    <style type="text/tailwindcss">
+        .btn {
+            @apply relative after:content-[''] after:absolute after:left-0 after:-bottom-0 after:w-full after:h-px after:bg-zinc-500 after:scale-x-0 after:origin-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-left;
+        }
+
+        @keyframes anims {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        .anim {
+            @apply relative after:content-[''] after:absolute after:left-0 after:-bottom-0 after:w-full after:h-px after:bg-zinc-500 after:origin-left;
+        }
+
+        .anim::after {
+            transform: scaleX(0);
+            animation: anims 0.5s ease-out 0.8s forwards;
+        }
+
+        ::selection {
+            @apply bg-cyan-900 text-white;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-start items-start text-white w-screen h-screen font bg-zinc-950">
+<header class="bg-zinc-950 flex justify-center items-center px-10 py-6 gap-5 w-full fixed top-0 z-50">
+    <img id="logo" src="https://alture.onrender.com/assets/logo.png" class="w-8 h-8 select-none" draggable="false">
+    <p id="title" class="opacity-0 text-xl font-semibold transition">Alture</p>
+    <div class="flex-1"></div>
+    <button onclick="window.open('https://example.com', '_blank');" id="btn" class="btn">
+        Our Projects
+    </button>
+    <button class="btn">
+        Join Us
+    </button>
+    <button class="btn">
+        Docs
+    </button>
+    <button id="more_btn">
+        <i id="more_ico" class="hover:rotate-180 transition duration-500" data-lucide="chevron-down"></i>
+    </button>
+</header>
+<div class="flex flex-col p-10 mt-20">
+    <p class="text-6xl font-extrabold mb-5">Building what's <span class="anim">next</span>.</p>
+    <p class="text-md text-zinc-500 mb-10">We create user-first tools, websites and apps, made for <span class="italic font-bold">you</span>.</p>
+    <div class="flex gap-2">
+        <button class="font-semibolde px-4 py-2 bg-zinc-100 rounded-full text-black border-t border-b border-white">Our projects</button>
+        <button class="font-semibolde px-4 py-2 bg-zinc-900 rounded-full text-white border-t border-b border-zinc-800">Be part of us</button>
+    </div>
+</div>
+<footer class="flex p-10 w-full">
+    <div class="flex flex-col">
+        <p class="text-sm text-zinc-600 mb-2">© 2026 Alture. An independent software studio. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+            <button class="hover:opacity-70 transition select-none"><img src="https://cdn.simpleicons.org/youtube/white" class="w-5 h-5" draggable="false"></button>
+            <button class="hover:opacity-70 transition select-none"><img src="https://cdn.simpleicons.org/x/white" class="w-4 h-4" draggable="false"></button>
+            <button class="hover:opacity-70 transition select-none"><img src="https://cdn.simpleicons.org/discord/white" class="w-5 h-5" draggable="false"></button>
+        </div>
+    </div>
+</footer>
+<script>
+    const logo = document.getElementById("logo");
+    const title = document.getElementById("title");
+
+    logo.addEventListener("mouseenter", () => {
+        title.classList.remove("opacity-0");
+    });
+
+    logo.addEventListener("mouseleave", () => {
+        title.classList.add("opacity-0");
+    });
+
+    lucide.createIcons();
+</script>
+</body>
+</html>

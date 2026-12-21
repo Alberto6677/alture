@@ -13,22 +13,78 @@
         .font {
             font-family: 'Figtree', sans-serif;
         }
+
+        @keyframes revealanim {
+            from { 
+                transform: translateY(20px);
+                filter: blur(5px);
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0px);
+                filter: blur(0px);
+                opacity: 1 
+            }
+        }
+
+        .reveal {
+            animation: revealanim 0.5s ease-out forwards;
+        }
+
+        .reveal:nth-child(1) { animation-delay: 0s; }
+        .reveal:nth-child(2) { animation-delay: 0.15s; }
+        .reveal:nth-child(3) { animation-delay: 0.3s; }
+        .reveal:nth-child(4) { animation-delay: 0.45s; }
+        .reveal:nth-child(5) { animation-delay: 0.6s; }
+
+        @keyframes popupanim {
+            from { transform: translateY(-200px) }
+            to { transform: translateY(0) }
+        }
+
+        @keyframes popupanimr {
+            from { transform: translateY(0) }
+            to { transform: translateY(-200px) }
+        }
+
+       .popup {
+            transform: translateY(-200px);
+        }
+
+        .popup.open {
+            animation: popupanim 0.5s ease-out forwards;
+        }
+
+        .popup:not(.open).closing {
+            animation: popupanimr 0.5s ease-out forwards;
+        }
     </style>
     <style type="text/tailwindcss">
-        .btn {
-            @apply relative after:content-[''] after:absolute after:left-0 after:-bottom-0 after:w-full after:h-px after:bg-zinc-500 after:scale-x-0 after:origin-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-left;
+        @theme {
+            --breakpoint-mobile: 480px;
         }
 
         @keyframes anims {
             from { transform: scaleX(0); }
             to { transform: scaleX(1); }
         }
+        
+        .btn {
+            @apply relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-zinc-500 after:rounded-full after:scale-x-0 after:origin-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-left;
+        }
 
+        .btn::after {
+            height: 2px;
+            transform: scaleX(0);
+            animation: anims 0.5s ease-out 0.8s forwards;
+        }
+        
         .anim {
-            @apply relative after:content-[''] after:absolute after:left-0 after:-bottom-0 after:w-full after:h-px after:bg-zinc-500 after:origin-left;
+            @apply relative after:content-[''] after:absolute after:left-0 after:-bottom-0 after:w-full after:h-px after:bg-zinc-500 after:rounded-full after:origin-left;
         }
 
         .anim::after {
+            height: 5px;
             transform: scaleX(0);
             animation: anims 0.5s ease-out 0.8s forwards;
         }
@@ -39,29 +95,44 @@
     </style>
 </head>
 <body class="flex flex-col justify-start items-start text-white w-screen h-screen font bg-zinc-950">
-<header class="bg-zinc-950 flex justify-center items-center px-10 py-6 gap-5 w-full fixed top-0 z-50">
-    <img id="logo" src="https://alture.onrender.com/assets/logo.png" class="w-8 h-8 select-none" draggable="false">
-    <p id="title" class="opacity-0 text-xl font-semibold transition">Alture</p>
-    <div class="flex-1"></div>
-    <button onclick="window.open('https://example.com', '_blank');" id="btn" class="btn">
-        Our Projects
-    </button>
-    <button class="btn">
-        Join Us
-    </button>
-    <button class="btn">
-        Docs
-    </button>
-    <button id="more_btn">
-        <i id="more_ico" class="hover:rotate-180 transition duration-500" data-lucide="chevron-down"></i>
-    </button>
+<header class="flex flex-col w-full fixed top-0 z-50">
+    <div class="bg-zinc-950 flex py-6 px-10 gap-5 justify-center items-center gap-5 relative z-10">
+        <img id="logo" src="https://alture.onrender.com/assets/logo.png" class="w-8 h-8 select-none" draggable="false">
+        <p id="title" class="opacity-0 text-xl font-semibold transition">Alture</p>
+        <div class="flex-1"></div>
+        <div class="hidden mobile:flex gap-5">
+            <button onclick="window.open('https://alture.onrender.com/projects.html', '_blank');" id="btn" class="btn">
+                Our Projects
+            </button>
+            <button onclick="window.open('https://forms.gle/895TxeMsBPCxAMfs9', '_blank');" class="btn">
+                Join Us
+            </button>
+            <button onclick="window.open('https://alture.gitbook.io', '_blank');" class="btn">
+                Docs
+            </button>
+        </div>
+        <button id="more_btn">
+            <i id="more_ico" class="transition duration-500" data-lucide="chevron-down"></i>
+        </button>
+    </div>
+    <div id="popup" class="flex justify-center items-start bg-zinc-950 py-6 px-10 gap-5 flex flex-col popup absolute top-full left-0 w-full z-0">
+        <button onclick="window.open('https://alture.onrender.com/projects.html', '_blank');" id="btn" class="btn">
+            Our Projects
+        </button>
+        <button onclick="window.open('https://forms.gle/895TxeMsBPCxAMfs9', '_blank');" class="btn">
+            Join Us
+        </button>
+        <button onclick="window.open('https://alture.gitbook.io', '_blank');" class="btn">
+            Docs
+        </button>
+    </div>
 </header>
 <div class="flex flex-col p-10 mt-20">
-    <p class="text-6xl font-extrabold mb-5">Building what's <span class="anim">next</span>.</p>
-    <p class="text-md text-zinc-500 mb-10">We create user-first tools, websites and apps, made for <span class="italic font-bold">you</span>.</p>
-    <div class="flex gap-2">
-        <button class="font-semibolde px-4 py-2 bg-zinc-100 rounded-full text-black border-t border-b border-white">Our projects</button>
-        <button class="font-semibolde px-4 py-2 bg-zinc-900 rounded-full text-white border-t border-b border-zinc-800">Be part of us</button>
+    <p class="reveal text-6xl font-extrabold mb-5">Building what's <span class="anim">next</span><span class="select-none">.</span></p>
+    <p class="reveal opacity-0 text-md text-zinc-500 mb-10">We create user-first tools, websites and apps, made for <span class="italic font-bold">you</span>.</p>
+    <div class="reveal select-none opacity-0 flex gap-2">
+        <button class="px-4 py-2 bg-zinc-200 hover:bg-white transition rounded-full text-black">Our projects</button>
+        <button class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800/60 transition rounded-full text-white border-t border-b border-zinc-800">Be part of us</button>
     </div>
 </div>
 <footer class="flex p-10 w-full">
@@ -85,6 +156,34 @@
     logo.addEventListener("mouseleave", () => {
         title.classList.add("opacity-0");
     });
+
+    const moreBtn = document.getElementById("more_btn");
+    const popup = document.getElementById("popup");
+    let closeTimer;
+
+    function openPopup() {
+        clearTimeout(closeTimer);
+        popup.classList.remove("closing");
+        popup.classList.add("open");
+        const more_icon = document.getElementById("more_ico");
+        more_icon.classList.add("rotate-180");
+    }
+
+    function closePopup() {
+        closeTimer = setTimeout(() => {
+            if (!moreBtn.matches(":hover") && !popup.matches(":hover")) {
+                popup.classList.remove("open");
+                popup.classList.add("closing");
+                const more_icon = document.getElementById("more_ico");
+                more_icon.classList.remove("rotate-180");
+            }
+        }, 150);
+    }
+
+    moreBtn.addEventListener("mouseenter", openPopup);
+    moreBtn.addEventListener("mouseleave", closePopup);
+    popup.addEventListener("mouseenter", openPopup);
+    popup.addEventListener("mouseleave", closePopup);
 
     lucide.createIcons();
 </script>
